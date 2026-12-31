@@ -4,9 +4,9 @@ Advanced Token Animations
 
 During a model review, agree on what should happen, then follow the tokens to see where the process moves forward, repeats or waits.
 
-- **Loops** — If a document is rejected twice, which steps run three times?
-- **Multi-instance activities** — Which reviews can run in parallel? When can the process continue?
-- **Messages between pools** — What happens if a message arrives before the receiving process is ready?
+- **Loops** — Which activities should be performed several times?
+- **Multi-instance activities** — Which activities should be repeated in parallel? Sequentially?
+- **Messages between pools** — What happens if multiple message need to be sent or received?
 
 Try the same scenario with a different decision or start order and compare the results. This works for a walkthrough with process owners, a design review with colleagues or a classroom exercise.
 
