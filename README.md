@@ -6,7 +6,7 @@ During a model review, agree on what should happen, then follow the tokens to se
 
 - **Loops** — Which activities should be performed several times?
 - **Multi-instance activities** — Which activities should be repeated in parallel? Sequentially?
-- **Messages between pools** — What happens if multiple message need to be sent or received?
+- **Messages between pools** — What happens if multiple messages need to be sent or received?
 
 You choose the paths and loop decisions. The simulation helps you validate the scenarios you explore. It does not evaluate business rules or prove that every possible path is correct.
 
