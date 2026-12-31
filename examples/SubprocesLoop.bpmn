@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Loop" targetNamespace="urn:documentcontrole" exporter="Camunda Modeler" exporterVersion="5.55.0">
+  <bpmn:process id="StandardLoop" isExecutable="false">
+    <bpmn:startEvent id="Start" />
+    <bpmn:subProcess id="Controle">
+      <bpmn:standardLoopCharacteristics>
+        <bpmn:loopCondition xsi:type="bpmn:tFormalExpression">Result = "Rejected"</bpmn:loopCondition>
+      </bpmn:standardLoopCharacteristics>
+      <bpmn:startEvent id="Begin" />
+      <bpmn:task id="Bijwerken" name="Document bijwerken" />
+      <bpmn:task id="Check" name="Controleer" />
+      <bpmn:exclusiveGateway id="Keuze" />
+      <bpmn:endEvent id="Afgekeurd" name="Rejected" />
+      <bpmn:endEvent id="Goedgekeurd" name="Approved" />
+      <bpmn:sequenceFlow id="A" sourceRef="Begin" targetRef="Bijwerken" />
+      <bpmn:sequenceFlow id="B" sourceRef="Bijwerken" targetRef="Check" />
+      <bpmn:sequenceFlow id="C" sourceRef="Check" targetRef="Keuze" />
+      <bpmn:sequenceFlow id="D" sourceRef="Keuze" targetRef="Afgekeurd" />
+      <bpmn:sequenceFlow id="F" sourceRef="Keuze" targetRef="Goedgekeurd" />
+    </bpmn:subProcess>
+    <bpmn:endEvent id="Einde" />
+    <bpmn:sequenceFlow id="In" sourceRef="Start" targetRef="Controle" />
+    <bpmn:sequenceFlow id="Uit" sourceRef="Controle" targetRef="Einde" />
+    <bpmn:textAnnotation id="Uitleg">
+      <bpmn:text>Repeat While Result = "Rejected"</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Note" sourceRef="Controle" targetRef="Uitleg" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="StandardLoop">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="160" y="122" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Einde_di" bpmnElement="Einde">
+        <dc:Bounds x="1260" y="162" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Controle_di" bpmnElement="Controle" isExpanded="true">
+        <dc:Bounds x="348" y="80" width="770" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Begin_di" bpmnElement="Begin">
+        <dc:Bounds x="388" y="142" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Bijwerken_di" bpmnElement="Bijwerken">
+        <dc:Bounds x="478" y="120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Check_di" bpmnElement="Check">
+        <dc:Bounds x="638" y="120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Keuze_di" bpmnElement="Keuze" isMarkerVisible="true">
+        <dc:Bounds x="803" y="135" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Afgekeurd_di" bpmnElement="Afgekeurd">
+        <dc:Bounds x="920" y="142" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="898" y="183" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Goedgekeurd_di" bpmnElement="Goedgekeurd">
+        <dc:Bounds x="920" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="898" y="248" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="A_di" bpmnElement="A">
+        <di:waypoint x="424" y="160" />
+        <di:waypoint x="478" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B_di" bpmnElement="B">
+        <di:waypoint x="578" y="160" />
+        <di:waypoint x="638" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="C_di" bpmnElement="C">
+        <di:waypoint x="738" y="160" />
+        <di:waypoint x="803" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="D_di" bpmnElement="D">
+        <di:waypoint x="853" y="160" />
+        <di:waypoint x="920" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_di" bpmnElement="F">
+        <di:waypoint x="828" y="185" />
+        <di:waypoint x="828" y="225" />
+        <di:waypoint x="920" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Note_di" bpmnElement="Note">
+        <di:waypoint x="788" y="280" />
+        <di:waypoint x="816" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="In_di" bpmnElement="In">
+        <di:waypoint x="196" y="140" />
+        <di:waypoint x="348" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Uit_di" bpmnElement="Uit">
+        <di:waypoint x="1118" y="180" />
+        <di:waypoint x="1260" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Uitleg_di" bpmnElement="Uitleg">
+        <dc:Bounds x="778" y="340" width="130" height="44" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

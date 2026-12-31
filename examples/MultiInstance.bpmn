@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="IndependentExamples" targetNamespace="urn:loop-control:review">
+  <bpmn:process id="Review" isExecutable="false">
+    <bpmn:startEvent id="Start">
+      <bpmn:outgoing>ToPrepare</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:startEvent id="ReviewStart">
+      <bpmn:outgoing>ToReview</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:endEvent id="PrepareEnd">
+      <bpmn:incoming>Prepared</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Prepare" name="Prepare a document">
+      <bpmn:incoming>ToPrepare</bpmn:incoming>
+      <bpmn:outgoing>Prepared</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics isSequential="true">
+        <bpmn:loopCardinality xsi:type="bpmn:tFormalExpression">3</bpmn:loopCardinality>
+      </bpmn:multiInstanceLoopCharacteristics>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Prepared" sourceRef="Prepare" targetRef="PrepareEnd" />
+    <bpmn:task id="Check" name="Review a document">
+      <bpmn:incoming>ToReview</bpmn:incoming>
+      <bpmn:outgoing>ToEnd</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics isSequential="false">
+        <bpmn:loopCardinality xsi:type="bpmn:tFormalExpression">3</bpmn:loopCardinality>
+      </bpmn:multiInstanceLoopCharacteristics>
+    </bpmn:task>
+    <bpmn:endEvent id="End">
+      <bpmn:incoming>ToEnd</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="ToPrepare" sourceRef="Start" targetRef="Prepare" />
+    <bpmn:sequenceFlow id="ToReview" sourceRef="ReviewStart" targetRef="Check" />
+    <bpmn:sequenceFlow id="ToEnd" sourceRef="Check" targetRef="End" />
+    <bpmn:textAnnotation id="Seq">
+      <bpmn:text>Sequential
+Prepare one document at a time.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Par">
+      <bpmn:text>Parallel
+Review documents in any order.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="A" sourceRef="Prepare" targetRef="Seq" />
+    <bpmn:association id="B" sourceRef="Check" targetRef="Par" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="ReviewDiagram">
+    <bpmndi:BPMNPlane id="ReviewPlane" bpmnElement="Review">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="152" y="342" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Prepare_di" bpmnElement="Prepare">
+        <dc:Bounds x="295" y="315" width="130" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Check_di" bpmnElement="Check">
+        <dc:Bounds x="595" y="315" width="130" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="832" y="342" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Seq_di" bpmnElement="Seq">
+        <dc:Bounds x="272" y="466" width="176" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Par_di" bpmnElement="Par">
+        <dc:Bounds x="572" y="466" width="176" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ToPrepare_di" bpmnElement="ToPrepare">
+        <di:waypoint x="188" y="360" />
+        <di:waypoint x="295" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ToReview_di" bpmnElement="ToReview">
+        <di:waypoint x="555" y="360" />
+        <di:waypoint x="595" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ToEnd_di" bpmnElement="ToEnd">
+        <di:waypoint x="725" y="360" />
+        <di:waypoint x="832" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A_di" bpmnElement="A">
+        <di:waypoint x="360" y="405" />
+        <di:waypoint x="360" y="466" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B_di" bpmnElement="B">
+        <di:waypoint x="660" y="405" />
+        <di:waypoint x="660" y="466" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="PrepareEnd_di" bpmnElement="PrepareEnd">
+        <dc:Bounds x="465" y="342" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ReviewStart_di" bpmnElement="ReviewStart">
+        <dc:Bounds x="519" y="342" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Prepared_di" bpmnElement="Prepared">
+        <di:waypoint x="425" y="360" />
+        <di:waypoint x="465" y="360" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

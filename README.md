@@ -1,0 +1,52 @@
+# Advanced Token Animations
+
+An independent extension for Camunda Modeler Token Simulation that helps students explore BPMN loops, multi-instance activities and messages between pools. For a standard loop, at the end of each iteration, choose **Repeat** to run another round or **Finish** to continue the process. The panel counts iterations and repeats separately.
+
+## Installation
+
+1. Install the [Camunda Modeler Token Simulation plugin](https://github.com/camunda/camunda-modeler-token-simulation-plugin).
+2. Copy this repository into its own folder alongside that plugin in the Modeler plugins directory. On macOS, the file path should end in `~/Library/Application Support/camunda-modeler/resources/plugins/Advanced-Token-Animations/index.js`.
+3. Quit and reopen Camunda Modeler. Open [the sample diagram](examples/SubprocesLoop.bpmn), click the canvas and press **T**. Start the process.
+
+## Try a loop
+
+Choose a route at the gateway. The token waits at the inner end event. Choose **Repeat** to watch it travel back, then **Finish** after the second round. The panel should show two completed iterations and one repeat. Each active loop has its own panel with a dashed connector to its activity. Finishing closes that panel and clears its counters. Reset clears all panels.
+
+## Compare multi-instance modes
+
+Open [MultiInstance.bpmn](examples/MultiInstance.bpmn) and start simulation. Use either start event independently. The left starts sequential preparation and the right starts parallel review. Each has its own execution count. Multi-instance subprocesses wait at the inner start. Choose **Complete one** to release one execution, or **Complete all** to release all waiting parallel executions. The counter updates automatically when each execution finishes all internal paths. For tasks, parallel mode shows the concurrent active count. Choose **Complete all** to finish together, **Complete ready** for a ready subset, or **Complete one** to finish individually. The popup stays the same size for any count. Only the last completion releases the outgoing token.
+
+Confirm or edit the number of executions before each activity. A literal cardinality from 0 to 100 sets the default. Use the visible minus and plus buttons or type a count. A counter and progress bar above the activity track completed executions. For collections, expressions or larger values, enter a simulation count in that range. Zero skips the activity. Advanced Token Animations does not evaluate completion conditions or create item variables. If the underlying simulator pauses at a task, use its normal controls to advance to the completion choice.
+
+## Scope and limitations
+
+- You decide whether to repeat. The extension displays the condition without evaluating expressions or assigning process variables. Both end events offer the same choice.
+- A before-test loop offers **Start** or **Skip** before the first round. A configured iteration limit ends the loop automatically.
+- For a [single task](examples/StandardLoop.bpmn), Repeat animates the token from right to left around the task. The path normally runs above the task and can move below it to avoid the panel. For subprocesses, the return animation needs an expanded subprocess with one plain start event. Its temporary path may cross diagram elements. It does not change the BPMN file.
+- This is a simulation aid with no changes to workflow engine execution.
+
+## Compatibility and tests
+
+Developed with Camunda Modeler 5.55.0 and Token Simulation 0.24.0. Internal simulator APIs may change. The Node.js tests use the installed simulator with a mock canvas. Pass a trusted local copy of its JavaScript bundle, which the tests execute.
+
+```sh
+node test-loop.cjs ../camunda-modeler-token-simulation-plugin/client/client.bundle.js
+```
+
+## Credits
+
+Built to work with [Camunda Modeler Token Simulation](https://github.com/camunda/camunda-modeler-token-simulation-plugin) and [bpmn-js-token-simulation](https://github.com/bpmn-io/bpmn-js-token-simulation). Both are separate dependencies and retain their own licenses. This community project is independent of Camunda and bpmn.io.
+
+## Message reception
+
+When the simulator offers a message trigger, the envelope button **Receive message** simulates its arrival. This includes receive tasks and message-catching events, including the message start of an event subprocess. No external message is sent. Other event triggers keep their normal controls.
+
+## Buffered messages
+
+The B (Buffered) or O (Original) switch appears in the simulation toolbar during simulation when a message flow targets a receive task or a message-catching start, boundary or intermediate event. Buffered mode is the default. Linked receivers show **Waiting for message** and cannot be triggered manually. The envelope on the message flow shows **In transit** during delivery and **In buffer** while waiting. Unlinked receivers still accept simulated manual messages. Start the sender first and look for the envelope and pending count on the message flow. Start the receiving pool manually if it has a plain start event. As soon as the target is listening, the waiting message travels to it automatically. If the receiver is already listening, the simulator delivers normally.
+
+Choose Original to use unmodified delivery. Deliver or reset pending messages before switching. Reset and leaving simulation discard all waiting messages. Queues exist only in this simulation and count messages by flow. They do not correlate business keys or persist payloads.
+
+A receive task with a standard loop consumes one message per iteration. Choose **Repeat** to wait for the next arrival or take one queued message. **Finish** leaves the receive task. A reply sent before the other pool reaches its receive task remains buffered until that receiver is ready.
+
+While waiting after a repeat, choose **Finish** to continue directly from the last completed receive. **Repeat** stays visible and is disabled until the next message arrives. Only completed receives count.
