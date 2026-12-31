@@ -8,8 +8,6 @@ During a model review, agree on what should happen, then follow the tokens to se
 - **Multi-instance activities** — Which activities should be repeated in parallel? Sequentially?
 - **Messages between pools** — What happens if multiple message need to be sent or received?
 
-Try the same scenario with a different decision or start order and compare the results. This works for a walkthrough with process owners, a design review with colleagues or a classroom exercise.
-
 You choose the paths and loop decisions. The simulation helps you validate the scenarios you explore. It does not evaluate business rules or prove that every possible path is correct.
 
 ## Installation
