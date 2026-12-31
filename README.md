@@ -6,16 +6,14 @@ It helps process analysts, modelers, business stakeholders, educators and studen
 
 By following tokens through a process, users can explore alternative scenarios, identify unexpected behavior and discuss whether a model accurately represents the intended business process.
 
-## Features
+## Advanced Features
 
 - Interactive standard loops
 - Sequential and parallel multi-instance activities
-- Animated task and subprocess repetitions
 - Execution counters and progress indicators
 - Independent loop control panels
-- Interactive message reception
+- Sending and receiving multiple messages between pools
 - Buffered message flows between pools
-- Visualization of messages in transit
 
 ## Requirements
 
