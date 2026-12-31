@@ -1,12 +1,42 @@
-# Advanced Token Animations
+Advanced Token Animations
 
-An independent extension for Camunda Modeler Token Simulation that helps students explore BPMN loops, multi-instance activities and messages between pools. For a standard loop, at the end of each iteration, choose **Repeat** to run another round or **Finish** to continue the process. The panel counts iterations and repeats separately.
+**Read a static BPMN diagram by following the process step by step.** Advanced Token Animations extends Token Simulation in Camunda Desktop Modeler so you can walk through a scenario and check whether the model behaves as intended.
+
+During a model review, agree on what should happen, then follow the tokens to see where the process moves forward, repeats or waits.
+
+- **Loops** — If a document is rejected twice, which steps run three times?
+- **Multi-instance activities** — Which reviews can run in parallel? When can the process continue?
+- **Messages between pools** — What happens if a message arrives before the receiving process is ready?
+
+Try the same scenario with a different decision or start order and compare the results. This works for a walkthrough with process owners, a design review with colleagues or a classroom exercise.
+
+You choose the paths and loop decisions. The simulation helps you validate the scenarios you explore. It does not evaluate business rules or prove that every possible path is correct.
 
 ## Installation
 
-1. Install the [Camunda Modeler Token Simulation plugin](https://github.com/camunda/camunda-modeler-token-simulation-plugin).
-2. Copy this repository into its own folder alongside that plugin in the Modeler plugins directory. On macOS, the file path should end in `~/Library/Application Support/camunda-modeler/resources/plugins/Advanced-Token-Animations/index.js`.
-3. Quit and reopen Camunda Modeler. Open [the sample diagram](examples/SubprocesLoop.bpmn), click the canvas and press **T**. Start the process.
+**[Download the full ZIP for v0.1.0-beta](https://github.com/BPMN-Animations/BPMN-advanced-token-animation--camunda/releases/download/v0.1.0-beta/Advanced-Token-Animations-v0.1.0-beta-full.zip)**
+
+**One download includes both plugins** — Advanced Token Animations and Camunda Modeler Token Simulation 0.24.0, plus example diagrams and `INSTALL.txt`. The only prerequisite is Camunda Desktop Modeler. No separate simulator download, Git or Node.js is required. GitHub’s **Code → Download ZIP** omits the simulator.
+
+### Windows — validation required
+
+This beta has not yet been tested on Windows. Please run the installation check below.
+
+1. Close Camunda Modeler. Right-click the full ZIP in File Explorer and choose **Extract All**.
+2. Press **Windows + R**, enter `%APPDATA%\camunda-modeler\resources\plugins` and press **Enter**. If the folder is missing, open `%APPDATA%` and create the missing folders in that path.
+3. Move any existing copies of either plugin, including `loop-monitor`, outside the plugins folder as a backup.
+4. From the extracted ZIP, copy **both** `Advanced-Token-Animations` and `camunda-modeler-token-simulation-plugin` directly into `plugins`. Each folder should contain its own `index.js`.
+
+### macOS
+
+1. Quit Camunda Modeler and double-click the full ZIP to extract it.
+2. In Finder, press **Command + Shift + G** and enter `~/Library/Application Support/camunda-modeler/resources/plugins`. Create any missing folders.
+3. Move any existing copies of either plugin, including `loop-monitor`, outside the plugins folder as a backup.
+4. Copy **both** `Advanced-Token-Animations` and `camunda-modeler-token-simulation-plugin` directly into `plugins`. Each folder should contain its own `index.js`.
+
+### Check your installation
+
+Reopen Camunda Modeler and open `Advanced-Token-Animations/examples/SubprocesLoop.bpmn` from the plugins folder. Click the diagram, press **T** and start the process. Follow the exercise below to check that **Loop Control** appears and counts each iteration.
 
 ## Try a loop
 
