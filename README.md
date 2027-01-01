@@ -43,33 +43,30 @@ Windows compatibility has not yet been independently verified.
 1. Close Camunda Modeler.
 2. Download the complete  animation installation package.
 3. Create a plugins subfolder in your file system (unless it already exists)
-   `%APPDATA%\camunda-modeler\resources\plugins`
-
-   📁 camunda-modeler - 📁 resources - 📁 plugins
    
-4. Copy and paste the following two folders from the extracted ZIP
+   `%APPDATA%\camunda-modeler\resources\plugins`
+  
+5. Copy and paste the following two folders from the extracted ZIP
    into the `plugins` folder:
    - 📁 Advanced-Token-Animations - Copy
    - 📁 camunda-modeler-token-simulation-plugin - Copy
      
-5. Restart Camunda Modeler. Open or create a BPMN model and run the Token animator.
+6. Restart Camunda Modeler. Open or create a BPMN model and run the Token animator.
 
 ### macOS — Validated
 
 1. Quit Camunda Modeler.
 2. Download and extract the complete installation package.
 3. Create a **plugins** subfolder in your file system (unless it already exists)
-    ~/Library/Application Support/camunda-modeler/resources/plugins
-
-      📁 camunda-modeler - 📁 resources - 📁 plugins
-
    
-4. Copy and paste the following two folders from the extracted ZIP
+    ~/Library/Application Support/camunda-modeler/resources/plugins
+   
+5. Copy and paste the following two folders from the extracted ZIP
    into the `plugins` folder:
    - 📁 Advanced-Token-Animations — COPY
    - 📁 camunda-modeler-token-simulation-plugin — COPY
 
-5. Restart Camunda Modeler. Open or create a BPMN model and run the Token animator.
+6. Restart Camunda Modeler. Open or create a BPMN model and run the Token animator.
 
 ### Important
 
