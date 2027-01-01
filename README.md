@@ -54,7 +54,7 @@ Windows compatibility has not yet been independently verified.
      
 5. Restart Camunda Modeler. Open or create a BPMN model and run the Token animator.
 
-### macOS — Tested
+### macOS — Validated
 
 1. Quit Camunda Modeler.
 2. Download and extract the complete installation package.
